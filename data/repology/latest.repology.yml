@@ -1,9 +1,21 @@
-- repo: devuan_unstable
-  subrepo: unstable/main
+- repo: nix_stable_24_05
+  srcname: libb2
+  visiblename: libb2
+  version: 0.98.1
+  origversion: null
+  status: newest
+  summary: The BLAKE2 family of cryptographic hash functions
+  maintainers:
+    - dfoxfranke@gmail.com
+    - rschuetz17@gmail.com
+  licenses:
+    - CC0-1.0
+- repo: pureos_byzantium
+  subrepo: byzantium/main
   srcname: libb2
   binnames:
-    - libb2-dev
     - libb2-1
+    - libb2-dev
   visiblename: libb2
   version: 0.98.1
   origversion: 0.98.1-1.1
@@ -11,19 +23,21 @@
   maintainers:
     - rransom.8774@gmail.com
   categories:
-    - misc
-- repo: nix_stable_25_11
+    - libs
+- repo: pureos_landing
+  subrepo: landing/main
   srcname: libb2
+  binnames:
+    - libb2-1
+    - libb2-dev
   visiblename: libb2
   version: 0.98.1
-  origversion: null
+  origversion: 0.98.1-1.1
   status: newest
-  summary: BLAKE2 family of cryptographic hash functions
   maintainers:
-    - dfoxfranke@gmail.com
-    - rschuetz17@gmail.com
-  licenses:
-    - CC0-1.0
+    - rransom.8774@gmail.com
+  categories:
+    - libs
 - repo: raspbian_oldstable
   subrepo: main
   srcname: libb2
@@ -66,16 +80,26 @@
     - rransom.8774@gmail.com
   categories:
     - misc
-- repo: crux_38
-  subrepo: opt
+- repo: vcpkg
   srcname: libb2
   visiblename: libb2
   version: 0.98.1
   origversion: null
   status: newest
-  summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp hash functions
+  summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
+- repo: void_x86_64
+  subrepo: x86_64
+  srcname: libb2
+  binname: libb2
+  visiblename: libb2
+  version: 0.98.1
+  origversion: 0.98.1_1
+  status: newest
+  summary: BLAKE2 cryptographic hash function
   maintainers:
-    - tbier@posteo.de
+    - pierre.bourgin@free.fr
+  licenses:
+    - CC0-1.0
 - repo: aerynos
   srcname: libb2
   visiblename: libb2
@@ -306,6 +330,17 @@
     - bribbers@disroot.org
   licenses:
     - CC0-1.0
+- repo: chimera
+  subrepo: main
+  srcname: libb2
+  binname: libb2-devel
+  visiblename: libb2-devel
+  version: 0.98.1
+  origversion: 0.98.1-r0
+  status: newest
+  summary: BLAKE2 hash library (development files)
+  licenses:
+    - CC0-1.0
 - repo: alpine_edge
   subrepo: community
   srcname: libb2
@@ -482,17 +517,14 @@
   summary: BLAKE2 hash library
   licenses:
     - CC0-1.0
-- repo: chimera
-  subrepo: main
-  srcname: libb2
-  binname: libb2-devel
-  visiblename: libb2-devel
+- repo: haikuports_master
+  srcname: app-crypt/libb2
+  visiblename: app-crypt/libb2
   version: 0.98.1
-  origversion: 0.98.1-r0
+  origversion: null
   status: newest
-  summary: BLAKE2 hash library (development files)
-  licenses:
-    - CC0-1.0
+  categories:
+    - app-crypt
 - repo: chimera
   subrepo: main
   srcname: libb2
@@ -511,6 +543,16 @@
   origversion: null
   status: ignored
 - repo: crux_37
+  subrepo: opt
+  srcname: libb2
+  visiblename: libb2
+  version: 0.98.1
+  origversion: null
+  status: newest
+  summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp hash functions
+  maintainers:
+    - tbier@posteo.de
+- repo: crux_38
   subrepo: opt
   srcname: libb2
   visiblename: libb2
@@ -656,6 +698,20 @@
     - rransom.8774@gmail.com
   categories:
     - misc
+- repo: devuan_unstable
+  subrepo: unstable/main
+  srcname: libb2
+  binnames:
+    - libb2-dev
+    - libb2-1
+  visiblename: libb2
+  version: 0.98.1
+  origversion: 0.98.1-1.1
+  status: newest
+  maintainers:
+    - rransom.8774@gmail.com
+  categories:
+    - misc
 - repo: epel_7
   srcname: libb2
   visiblename: libb2
@@ -706,18 +762,6 @@
     - fallback-mnt-exherbo@repology
   categories:
     - app-crypt
-- repo: nix_stable_25_05
-  srcname: libb2
-  visiblename: libb2
-  version: 0.98.1
-  origversion: null
-  status: newest
-  summary: BLAKE2 family of cryptographic hash functions
-  maintainers:
-    - dfoxfranke@gmail.com
-    - rschuetz17@gmail.com
-  licenses:
-    - CC0-1.0
 - repo: fedora_40
   subrepo: release
   srcname: libb2
@@ -858,14 +902,6 @@
   origversion: null
   status: newest
   summary: Library implementing the BLAKE2 family of hash functions
-- repo: haikuports_master
-  srcname: app-crypt/libb2
-  visiblename: app-crypt/libb2
-  version: 0.98.1
-  origversion: null
-  status: newest
-  categories:
-    - app-crypt
 - repo: homebrew
   srcname: libb2
   visiblename: libb2
@@ -1032,19 +1068,31 @@
   summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp hash functions (mingw-w64)
   licenses:
     - custom:CC0
-- repo: nix_stable_24_05
+- repo: nix_stable_24_11
   srcname: libb2
   visiblename: libb2
   version: 0.98.1
   origversion: null
   status: newest
-  summary: The BLAKE2 family of cryptographic hash functions
+  summary: BLAKE2 family of cryptographic hash functions
   maintainers:
     - dfoxfranke@gmail.com
     - rschuetz17@gmail.com
   licenses:
     - CC0-1.0
-- repo: nix_stable_24_11
+- repo: nix_stable_25_05
+  srcname: libb2
+  visiblename: libb2
+  version: 0.98.1
+  origversion: null
+  status: newest
+  summary: BLAKE2 family of cryptographic hash functions
+  maintainers:
+    - dfoxfranke@gmail.com
+    - rschuetz17@gmail.com
+  licenses:
+    - CC0-1.0
+- repo: nix_stable_25_11
   srcname: libb2
   visiblename: libb2
   version: 0.98.1
@@ -1242,20 +1290,6 @@
     - CC0
   categories:
     - Development/C
-- repo: ubuntu_26_10
-  subrepo: stonking/universe
-  srcname: libb2
-  binnames:
-    - libb2-dev
-    - libb2-1
-  visiblename: libb2
-  version: 0.98.1
-  origversion: 0.98.1-1.1build2
-  status: newest
-  maintainers:
-    - ubuntu-devel-discuss@lists.ubuntu.com
-  categories:
-    - universe/misc
 - repo: openmandriva_cooker
   subrepo: main/release
   srcname: libb2
@@ -1458,34 +1492,6 @@
   version: 0.98.1
   origversion: 0.98.1-2
   status: newest
-- repo: pureos_byzantium
-  subrepo: byzantium/main
-  srcname: libb2
-  binnames:
-    - libb2-1
-    - libb2-dev
-  visiblename: libb2
-  version: 0.98.1
-  origversion: 0.98.1-1.1
-  status: newest
-  maintainers:
-    - rransom.8774@gmail.com
-  categories:
-    - libs
-- repo: pureos_landing
-  subrepo: landing/main
-  srcname: libb2
-  binnames:
-    - libb2-1
-    - libb2-dev
-  visiblename: libb2
-  version: 0.98.1
-  origversion: 0.98.1-1.1
-  status: newest
-  maintainers:
-    - rransom.8774@gmail.com
-  categories:
-    - libs
 - repo: ravenports
   srcname: libb2
   binname: libb2
@@ -1684,6 +1690,20 @@
     - ubuntu-devel-discuss@lists.ubuntu.com
   categories:
     - universe/misc
+- repo: ubuntu_26_10
+  subrepo: stonking/universe
+  srcname: libb2
+  binnames:
+    - libb2-dev
+    - libb2-1
+  visiblename: libb2
+  version: 0.98.1
+  origversion: 0.98.1-1.1build2
+  status: newest
+  maintainers:
+    - ubuntu-devel-discuss@lists.ubuntu.com
+  categories:
+    - universe/misc
 - repo: ubuntu_27_04
   subrepo: tenacious/universe
   srcname: libb2
@@ -1732,26 +1752,6 @@
   summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
   maintainers:
     - chocobo1@aur
-  licenses:
-    - CC0-1.0
-- repo: vcpkg
-  srcname: libb2
-  visiblename: libb2
-  version: 0.98.1
-  origversion: null
-  status: newest
-  summary: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
-- repo: void_x86_64
-  subrepo: x86_64
-  srcname: libb2
-  binname: libb2
-  visiblename: libb2
-  version: 0.98.1
-  origversion: 0.98.1_1
-  status: newest
-  summary: BLAKE2 cryptographic hash function
-  maintainers:
-    - pierre.bourgin@free.fr
   licenses:
     - CC0-1.0
 - repo: void_x86_64
